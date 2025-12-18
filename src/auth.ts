@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 import jwt from "jsonwebtoken";
 import { getDB } from './db/mongo';
 import { ObjectId } from 'mongodb';
-import { COLLECTION_USERS } from './utils';
+import { TRAINERS_COLLECTION } from './utils';
 
 dotenv.config()
 
@@ -28,7 +28,7 @@ export const getUserFromToken = async (token: string) => {
     const payload = verifyToken(token);
     if(!payload) return null;
     const db = getDB();
-    return await db.collection(COLLECTION_USERS).findOne({
+    return await db.collection(TRAINERS_COLLECTION).findOne({
         _id: new ObjectId(payload.userId)
     })
 }
